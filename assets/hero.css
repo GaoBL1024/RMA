@@ -1,18 +1,19 @@
 /* Size the controls to the illustration, which also occupies half a tablet screen. */
 .hero-visual{container:brain / inline-size}
 .brain-controls{gap:clamp(7px,2cqi,13px)}
-#pathways{gap:4px;padding:4px;border-radius:20px}
+#pathways{gap:2px;padding:4px;border-radius:17px}
 #pathways button{
-  gap:clamp(6px,1.4cqi,9px);
-  padding:8px clamp(10px,2.4cqi,16px);
-  min-height:clamp(46px,8cqi,52px);
-  border-radius:16px;
-  font-size:clamp(14px,2.75cqi,16px);
-  font-weight:590;
-  letter-spacing:-.025em;
+  gap:clamp(5px,1.2cqi,8px);
+  padding:8px clamp(9px,2.4cqi,15px);
+  min-height:43px;
+  border-radius:13px;
+  font-size:clamp(12px,2.25cqi,14px);
+  font-weight:500;
+  letter-spacing:-.015em;
+  line-height:1.22;
   white-space:nowrap;
 }
-#pathways button svg{flex:none;width:clamp(22px,4.4cqi,28px);height:auto}
+#pathways button svg{flex:none;width:clamp(20px,3.6cqi,24px);height:auto}
 #pathways button[aria-pressed=true][data-pathway=ca]{color:var(--ca)}
 #pathways button[aria-pressed=true][data-pathway=rma],
 .hero-visual[data-pathway=rma] #brain-caption b:last-child{color:#8f481b}
@@ -27,13 +28,13 @@
     padding:6px clamp(4px,2cqi,10px);
     min-height:48px;
     border-radius:14px;
-    font-size:clamp(11.5px,3.85cqi,14px);
+    font-size:clamp(11px,3.45cqi,13px);
     line-height:1.19;
     white-space:normal;
   }
   #pathways button svg{width:clamp(16px,5.7cqi,24px)}
-  #pathways [data-pathway=ca] span{max-width:4.7em}
-  #pathways [data-pathway=rma] span{max-width:9.75em}
+  #pathways [data-pathway=ca] span{max-width:5em}
+  #pathways [data-pathway=rma] span{max-width:10.4em}
 }
 @container brain (max-width:355px){
   #brain-caption br{display:block}

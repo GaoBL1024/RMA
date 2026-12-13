@@ -30,14 +30,14 @@
   min-width:0;
   padding:19px 5px 16px;
   color:var(--ink);
-  border-radius:19px;
+  border-radius:15px;
   background:#ffffff9c;
   box-shadow:var(--pair-glass);
   transition:box-shadow .22s,background-color .22s,transform .2s var(--sweep);
 }
 #results #filters button[aria-pressed=true] {
-  background:linear-gradient(120deg,#edf6fb,#fff 45%,#ecf8f5);
-  box-shadow:0 0 0 1.5px #16767a,0 3px 8px #13565a08,0 8px 24px #13565a0d;
+  background:white;
+  box-shadow:0 0 0 1.5px #287971,0 4px 15px #13565a0a;
   color:#104e53;
 }
 #results #filters button:focus-visible {outline-offset:3px}
@@ -56,11 +56,11 @@
 #results .pair-grid rect:nth-child(1),#results .pair-grid rect:nth-child(4) {fill:currentColor;fill-opacity:.18}
 #results .pair-icons i {color:#768587;font:italic 420 20px/1 var(--display);padding-top:4px}
 #results .pair-name {
-  font:655 clamp(17px,1.45vw,21px)/1.15 var(--paper);
+  font:560 clamp(14px,1.2vw,18px)/1.22 var(--ui);
   letter-spacing:-.02em;
 }
 #results #filters small {
-  font:540 13px/1.35 var(--sans);
+  font:440 13px/1.35 var(--ui);
   color:var(--light);
   letter-spacing:0;
 }
@@ -76,7 +76,7 @@
 }
 #results .pair-insight strong {
   display:block;
-  font:500 clamp(42px,4vw,62px)/1 var(--display);
+  font:490 clamp(42px,4vw,62px)/1 var(--title);
   letter-spacing:-.04em;
   color:var(--accent);
   white-space:nowrap;
@@ -89,7 +89,7 @@
   letter-spacing:-.025em;
 }
 #results .pair-insight span {display:block;font-size:14px;color:var(--light);line-height:1.4}
-#results .pair-insight p {font:510 clamp(18px,1.45vw,22px)/1.45 var(--paper);letter-spacing:-.004em;text-wrap:pretty}
+#results .pair-insight p {font:460 clamp(16px,1.28vw,19px)/1.5 var(--ui);letter-spacing:-.012em;text-wrap:pretty}
 #results .pair-insight .inline-link {
   border-radius:26px;
   background:#fff;
@@ -119,7 +119,7 @@ html[lang=zh-CN] #results .pair-insight p {font-size:clamp(17px,1.26vw,20px);lin
   #results #filters {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   #results #filters button {padding:14px 6px 12px;gap:3px;border-radius:15px}
   #results .pair-icons {margin-bottom:4px}
-  #results .pair-name {font-size:19px}
+  #results .pair-name {font-size:16px}
   #results .pair-insight {gap:16px;grid-template-columns:minmax(150px,1fr) minmax(0,2fr) auto}
   #results .pair-insight .inline-link {font-size:13px;padding:10px 13px}
 }
@@ -136,7 +136,7 @@ html[lang=zh-CN] #results .pair-insight p {font-size:clamp(17px,1.26vw,20px);lin
   #results .pair-icons {gap:6px;height:24px;margin-bottom:2px}
   #results .pair-icons svg,#results .pair-icons svg.pair-grid {width:21px;height:21px}
   #results .pair-icons i {font-size:17px}
-  #results .pair-name {font-size:17px}
+  #results .pair-name {font-size:14px}
   #results #filters small {font-size:11px}
   #results .table-id {font-size:15px}
   #results .pair-insight {display:flex;align-items:flex-start;flex-direction:column;gap:12px;padding:20px 16px 13px}
@@ -147,7 +147,7 @@ html[lang=zh-CN] #results .pair-insight p {font-size:clamp(17px,1.26vw,20px);lin
   #results .pair-loss {background:transparent}
 }
 @media(max-width:370px) {
-  #results .pair-name {font-size:16px}
+  #results .pair-name {font-size:13px}
   #results .pair-insight strong {font-size:33px}
 }
 @media(prefers-reduced-motion:no-preference){#results #table>*{animation:note-in .3s var(--sweep)}}
