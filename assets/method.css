@@ -1,0 +1,94 @@
+#method .section-head{margin-bottom:36px}
+.method-map{border-radius:28px;background:#fff;box-shadow:0 0 0 1px #263c4819,0 12px 38px #2940520a;overflow:hidden;isolation:isolate}
+.map-nav,#steps,#steps button,.map-notes,#method-caption>div{display:flex;align-items:center}
+.map-nav{justify-content:space-between;gap:10px;padding:20px 26px 13px}
+#diagram-motion{flex:none;background:#f5f7f8;box-shadow:none;color:#3a5362}
+#diagram-motion:hover{background:#e6edef}
+#steps{gap:6px;min-width:0}
+#steps button{border-radius:26px;padding:10px 16px;gap:8px;line-height:1.2;font-size:14px;min-height:42px;color:#43545d;font-weight:540;background:transparent;transition:color .22s,background .22s,transform .2s var(--sweep)}
+#steps i{display:grid;place-items:center;border-radius:50%;font:600 12px/1 var(--sans);width:21px;height:21px;background:#fff0df;color:#a24d0d}
+#steps button:hover{background:#f3f5f6}
+#steps button[aria-pressed=true]{background:#fff0df;color:#994706}
+#steps button[aria-pressed=true] i{background:#dc7b26;color:#fff}
+#steps button[data-step="0"][aria-pressed=true]{background:#21363d;color:white}
+#steps button[data-step="4"]{margin-left:12px;color:#6240a6;box-shadow:inset 0 0 0 1px #7147b033;background:#f8f5fc}
+#steps button[data-step="4"][aria-pressed=true]{color:white;background:#6240a6}
+#steps button:active{transform:scale(.975)}
+#method-figure{margin:0 17px 17px}
+.map-notes{padding:22px 32px;justify-content:space-between;gap:24px;background:#f7f9f9;border-top:1px solid #1939470b;min-height:148px}
+#method-caption{max-width:80ch}
+#method-caption>div{gap:12px 24px;flex-wrap:wrap}
+#method-caption b{font:655 clamp(21px,1.65vw,25px)/1.25 var(--paper);color:#203641}
+.map-equation{font:400 clamp(20px,1.63vw,24px)/1.35 var(--math);color:#5b378d}
+#method-caption p .rma-math{font-size:1.1em}
+#method-caption p{font-size:clamp(16px,1.16vw,17px);line-height:1.6;color:var(--copy);margin-top:6px;text-wrap:pretty}
+.map-notes .inline-link{white-space:nowrap;flex-shrink:0;font-size:15px}
+@media(prefers-reduced-motion:no-preference){#method-caption>div,#method-caption p{animation:arrive .22s var(--sweep)}}
+
+.map-nav{position:relative;justify-content:center;padding:22px 60px 11px}
+.map-choices{display:flex;align-items:stretch;gap:4px;border-radius:19px;padding:5px;background:#f0f4f5}
+.map-choices button{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;min-height:49px;padding:10px 31px;font:650 21px/1.12 var(--paper);color:#4d646c;transition:background .22s,color .2s,box-shadow .2s}
+.map-choices button:hover{background:#ffffff91}
+.map-choices svg{width:24px;height:24px;stroke:#138980;fill:none;stroke-width:2.1;flex:none}
+.map-choices svg circle+circle{stroke:#dc7b26}
+.map-choices button[aria-pressed=true]{background:white;box-shadow:0 1px 6px #173d4721;color:#1b3039}
+#diagram-motion{position:absolute;right:25px}
+#steps{justify-content:center;margin:1px 12px 14px}
+#steps button{font-size:15px;min-height:40px;padding:8px 14px}
+#steps[hidden],:is(#read-paths,#pair-roles)[hidden]{display:none}
+#method-figure{margin:3px 19px 19px}
+:is(#read-paths,#pair-roles){display:flex;gap:8px;align-items:center;margin-top:13px}
+:is(#read-paths,#pair-roles) button{padding:7px 14px;border-radius:10px;font:600 15.5px/1.15 var(--paper);color:#614385;background:#fff;box-shadow:0 0 0 1px #69469827;transition:background .2s}
+:is(#read-paths,#pair-roles) button:hover,:is(#read-paths,#pair-roles) button[aria-pressed=true]{background:#ede6fa;color:#552a85}
+.map-notes{min-height:168px}
+@media(max-width:970px){
+ .map-nav{padding:14px 58px 8px}
+ .map-choices button{font-size:18px;padding:8px 18px}
+ #diagram-motion{right:14px}
+ #method-figure{margin:0 7px 12px}
+ .map-notes{flex-direction:column;align-items:flex-start;gap:14px;padding:19px 22px}
+}
+@media(max-width:740px){
+ .method-map{margin-inline:-2vw;border-radius:20px}
+ #method .section-head{margin-bottom:22px}
+ .map-nav{padding:10px 49px 9px 9px}
+ .map-choices{padding:3px;border-radius:13px;gap:2px;width:100%;display:grid;grid-template-columns:4fr 6fr}
+ .map-choices button{font-size:clamp(14px,3.9vw,18px);padding:6px 7px;min-height:50px;gap:4px;text-wrap:balance;border-radius:11px}
+ .map-choices svg{width:18px;height:18px}
+ #diagram-motion{right:8px;width:35px;height:35px}
+ #steps{margin:2px 5px 9px;gap:2px}
+ #steps button{padding:6px 6px;min-height:33px;gap:4px;font-size:12px;justify-content:center}
+ #steps button[data-step="4"]{margin:0}
+ #steps i{width:16px;height:16px;font-size:10px}
+ #method-figure{margin:0 3px 6px}
+ #method-caption>div{gap:5px}
+ #method-caption b{font-size:20px}
+ .map-equation{font-size:clamp(17px,5.1vw,21px)}
+ #method-caption p{font-size:15px}
+ .map-notes{padding:16px 18px;gap:12px}
+ :is(#read-paths,#pair-roles) button{padding:7px 9px;font-size:14px}
+}
+@media(max-width:445px){
+ .map-choices svg{display:none}
+ #steps button{padding:6px 4px;font-size:11.7px}
+}
+@media(max-width:370px){
+ .map-choices button{font-size:13px;padding:4px}
+ #steps button{font-size:10.5px;gap:2px;padding-inline:2.5px}
+ #steps i{width:14px;height:14px}
+ :is(#read-paths,#pair-roles) button{font-size:13px;padding:6px 7px}
+}
+#steps[data-dim=true] button{color:#66737b}
+#steps[data-dim=true] button:hover{color:#9a4e0b}
+#pair-roles button{color:#8b460f;box-shadow:0 0 0 1px #d58d5147}
+#pair-roles button:hover,#pair-roles button[aria-pressed=true]{background:#ffeedc;color:#863e08}
+@media(max-width:440px){#pair-roles{gap:5px}#pair-roles button{flex:1;font-size:13px;line-height:1.25;padding:6px}}
+/* Both sets of dependent controls share one row. Their labels remain
+   stationary when a reader tries the other query within the same step. */
+.map-note-body{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+#method-caption{grid-area:1/1}
+:is(#pair-roles,#read-paths){grid-area:2/1}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes note-in{from{opacity:.12;transform:translateY(3px)}to{opacity:1;transform:none}}
+ #method-caption>*,#pair-roles:not([hidden]),#read-paths:not([hidden]){animation:note-in .28s var(--sweep)}
+}

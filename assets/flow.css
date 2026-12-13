@@ -1,0 +1,58 @@
+/* Shared SVG presentation. All graphic states stay in place while the focus changes. */
+.rma-network{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:none;
+ font-family:var(--diagram-font, var(--paper));
+ line-height:1.2;letter-spacing:-.01em;user-select:none;touch-action:manipulation}
+.rma-network[data-layout="portrait"]{max-width:486px;margin-inline:auto}
+.rma-network .rma-sans{font-family:var(--sans);letter-spacing:.055em}
+.rma-network .rma-part{cursor:pointer}
+.rma-network :is(.rma-part,.channel,.rma-p2>*,.rma-p3>*,.pair-detail,.bridge-choice,.plain-choice,.pair-early,.pair-late){transition:opacity .32s cubic-bezier(.2,.68,.2,1)}
+.rma-network .pair-detail,.rma-network .bridge-choice,.rma-network[data-route=relation] .plain-choice,
+.rma-network[data-model=overview][data-pair=late] .pair-early,.rma-network[data-model=overview][data-pair=early] .pair-late{opacity:0;pointer-events:none}
+.rma-network[data-route=relation] .bridge-choice,.rma-network[data-focus="1"] .pair-detail{opacity:1;pointer-events:auto}
+.rma-network .pair-detail{cursor:pointer}
+.rma-network[data-focus=ca]>.rma-p1,.rma-network[data-focus=ca]>.rma-p2,
+.rma-network[data-focus=ca]>.rma-p3>:not(.native-result){opacity:.14}
+.rma-network :is(.native-result rect,.pose-result text,.rma-pnative rect,.rma-pnative .rma-wire>path){transition:stroke .3s,stroke-width .3s,fill .3s}
+.rma-network[data-focus=ca] :is(.native-result rect,.rma-pnative rect){stroke:#178e85;stroke-width:1.9px}
+.rma-network[data-focus=ca] .rma-pnative .rma-wire>path{stroke-width:2.25}
+.rma-network:not([data-model=overview])[data-focus=ca] .rma-part{pointer-events:none}
+.rma-network :is(.ca-label,.pose-native,.pose-direct){transition:opacity .3s cubic-bezier(.2,.68,.2,1)}
+.rma-network :is(.ca-expanded,.ca-point,.pose-native),
+.rma-network[data-baseline=expanded] .ca-default,
+.rma-network[data-baseline=point] .ca-default,
+.rma-network[data-focus=ca] .pose-direct{opacity:0;pointer-events:none}
+.rma-network[data-baseline=expanded] .ca-expanded,
+.rma-network[data-baseline=point] .ca-point,
+.rma-network[data-focus=ca] .pose-native{opacity:1}
+.rma-network[data-focus=ca] .pose-result rect{fill:#ecf8f5}
+.rma-network[data-focus=ca] .pose-result text{fill:#076d68}
+.rma-network[data-focus="1"]:has(.pair-detail)>.rma-part.rma-p2{pointer-events:none}
+.rma-network[data-focus="1"]:has(.pair-detail)>.rma-p2>:not(.receiver-timing){opacity:0}
+.rma-network[data-focus="1"]:has(.pair-detail)>.rma-p2>.receiver-timing{opacity:1}
+.rma-network[data-focus="1"]:has(.pair-detail)[data-layout=portrait]>.rma-pnative{opacity:.08}
+.rma-network[data-focus="1"]:has(.pair-detail)>.rma-p3 .update-wire{opacity:0}
+.rma-network .rma-focus-band{opacity:0;transition:opacity .32s cubic-bezier(.2,.68,.2,1)}
+.rma-network[data-focus="2"] .rma-focus-band{opacity:1}
+.rma-network[data-route=relation] .rma-read.channel-native>rect{fill:#fffdfa;stroke:#ce905b}
+.rma-network[data-focus="1"] > .rma-part:not(.rma-p1):not(.rma-psource),
+.rma-network[data-focus="2"] > .rma-p3,
+.rma-network[data-focus="2"] > .rma-pnative,
+.rma-network[data-focus="3"] > .rma-part:not(.rma-p3):not(.rma-pnative){opacity:.24}
+.rma-network[data-route="native"] .rma-p2 .channel-relation{opacity:.23}
+.rma-network[data-route="native"] .plain-choice{opacity:0}
+.rma-network .native-result{cursor:pointer}
+.rma-network .rma-p4{transform-box:fill-box;transform-origin:center;transition:transform .32s cubic-bezier(.2,.7,.2,1),filter .3s}
+.rma-network .rma-read>rect{transition:fill .22s,stroke .22s}
+.rma-network[data-route="native"] .rma-read.channel-native>rect,
+.rma-network[data-route="relation"] .rma-read.channel-relation>rect{stroke:#d67a28;stroke-width:2;fill:#fffaf4}
+.rma-network[data-focus="2"]:not([data-route="both"])>.rma-p3{opacity:.8}
+.rma-network[data-focus="3"][data-route="relation"]>.rma-part.rma-p2,
+.rma-network[data-focus="3"][data-route="native"]>.rma-part.rma-p2{opacity:.76}
+@media(hover:hover){
+ .rma-network .rma-read:hover{opacity:1}
+ .rma-network .rma-read:hover>rect{stroke:#dc7b26;fill:#fffdf9}
+ .rma-network .rma-p4:hover{filter:drop-shadow(0 2px 4px #7546be46)}
+}
+@media(prefers-reduced-motion:reduce){.rma-network *{transition:none!important}}
+.rma-operator-text{font-family:var(--display);letter-spacing:.005em}
+.rma-network[data-model=pose][data-focus=ca] .stage-output{opacity:.12}
