@@ -56,6 +56,7 @@ h1>span{display:block;font:590 .405em/1.23 var(--paper);letter-spacing:-.024em;m
 .authors sup{margin-left:2px}
 .affiliations{font-size:14px;gap:21px;margin-top:8px;color:var(--light);letter-spacing:-.005em;flex-wrap:wrap}
 .hero-links{margin-top:33px;gap:13px}
+.hero-resources{display:flex;align-items:center;gap:8px}
 .btn{display:inline-flex;align-items:center;line-height:1.2;font-size:16px;font-weight:620;letter-spacing:-.014em;gap:9px;padding:0 23px;border-radius:30px;min-height:48px;justify-content:center;transition:box-shadow .22s,background .2s,transform .2s var(--sweep)}
 .primary{background:linear-gradient(#2a383c,#162126);color:white;box-shadow:inset 0 1px 0 #ffffff29,0 2px 3px #1e292c12,0 5px 14px #11252d12}
 .secondary{background:#ffffffa8;color:#1c3135;box-shadow:var(--glass),inset 0 0 0 1px #1633390e}
@@ -309,9 +310,10 @@ html[lang=zh-CN] #brain-caption{font-size:clamp(14px,1.12vw,17px)}
  .hero-links .btn{font-size:15px;padding-inline:1.3vw}
  .hero-links .text-link{font-size:14px;gap:4px;padding-inline:3px}
 }
-@media(min-width:741px) and (max-width:1020px),(max-width:600px){
+@media(min-width:741px) and (max-width:1500px),(max-width:680px){
  .hero-links{display:grid;grid-template-columns:1fr 1fr;row-gap:4px;max-width:100%}
- .hero-links .text-link{justify-self:center;min-height:40px}
+ .hero-resources{grid-column:1/-1;justify-content:space-between;gap:3px}
+ .hero-links .text-link{min-height:40px}
 }
 @media(max-width:536px){
  .authors{display:grid;grid-template-columns:auto auto;gap:5px 22px}

@@ -3244,7 +3244,8 @@ function top(){
    'model',`title="${v[state.zh?3:2]}" aria-label="${v[0]}, ${v[state.zh?3:2]}"`)).join('');
  $('dismiss').setAttribute('aria-label',tr('Close','关闭')); $('dismiss').innerHTML=icon('X',20);
  const weights=`<a href="https://huggingface.co/Gaobl/RMA-weights/tree/main" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face · ${tr('RMA weights','RMA 模型权重')}">Hugging Face ${icon('ArrowUpRight',15)}</a>`;
- $('credit').innerHTML=state.embed?weights+utility:`<span>Gao, Dong, Sun & Wang · <i>Relation-Mediated Attention for Cross-Modal Information Transfer</i></span>${weights}<a href="https://arxiv.org/pdf/2612.04108v1" target="_blank" rel="noreferrer">arXiv:2612.04108v1 ${icon('ArrowUpRight',15)}</a>`;
+ const code=`<a href="https://github.com/GaoBL1024/Relation-Mediated_Attention" target="_blank" rel="noopener noreferrer" aria-label="GitHub · ${tr('RMA source code','RMA 源代码')}">GitHub ${icon('ArrowUpRight',15)}</a>`;
+ $('credit').innerHTML=state.embed?code+weights+utility:`<span>Gao, Dong, Sun & Wang · <i>Relation-Mediated Attention for Cross-Modal Information Transfer</i></span>${code}${weights}<a href="https://arxiv.org/pdf/2612.04108v1" target="_blank" rel="noreferrer">arXiv:2612.04108v1 ${icon('ArrowUpRight',15)}</a>`;
 }
 // Keep the interactive buttons mounted while only the selection changes.
 // A new option set takes over the same grid cell; its predecessor fades
