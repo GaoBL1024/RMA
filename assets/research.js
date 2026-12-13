@@ -48,7 +48,7 @@
     fast:{title:t('Direction','查询方向'),question:t('Which frame supplies the query?','哪一帧提供查询？'),
       bench:'LIBERO',options:[t('Success ↑','成功率 ↑'),t('Tokens','关系数量')],table:t('Table 2','表 2'),page:6,
       next:t('Can a learned anchor outperform either endpoint with the same 294 relations?','保持 294 条关系不变，学习得到的锚点能否优于固定端点？'),
-      limits:t('Mean success over three training seeds and 2,000 episodes per seed. Reversing the query changes the content, time coordinates and visibility. Both directions use separate softmaxes and gates. Each setting adds 566.51M parameters.','成功率为三个训练种子的均值，每个种子评估 2,000 回合。交换查询端点会同时改变关系内容、时间坐标与可见范围。双向构造分别使用独立的 softmax 和门控。三种构造的新增参数量均为 566.51M。')},
+      limits:t('Mean success over three training seeds and 2,000 episodes per seed. Reversing the query changes the content, time coordinates and visibility. Both directions use separate softmaxes and gates. All settings add the same number of parameters.','成功率为三个训练种子的均值，每个种子评估 2,000 回合。交换查询端点会同时改变关系内容、时间坐标与可见范围。双向构造分别使用独立的 softmax 和门控。三种构造增加的参数量相同。')},
     me:{title:t('Composition','关系组合'),question:t('Should touch read vision before action?','动作读取前，触觉要先读视觉吗？'),
       bench:'RoboTwin',options:['Random','Clean',t('Mean','平均')],table:t('Table 3','表 3'),page:7,
       next:t('Could each tactile relation learn how much visual information to retain?','能否让每条触觉关系自行决定保留多少视觉信息？'),

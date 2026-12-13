@@ -5,13 +5,14 @@
 @font-face{font-family:Libertinus;src:url('fonts/libertinus.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Libertinus;src:url('fonts/libertinus-semibold.woff2') format('woff2');font-weight:600 700;font-display:swap}
 @font-face{font-family:'STIX Two Math';src:url('fonts/stix-two-math.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Euler Math';src:url('fonts/euler-math.woff2') format('woff2');font-weight:400;font-display:swap}
 :root{
  --han:HanRound,'YouYuan','PingFang SC','Microsoft YaHei',sans-serif;
- --sans:Nunito,var(--han);
- --display:Fredoka,HanRound,Nunito,var(--han);
- --paper:Nunito,Libertinus,var(--han);
- --diagram-font:Nunito,HanRound,Libertinus,var(--han);
- --math:'STIX Two Math','Cambria Math',math,Libertinus,var(--han);
+ --display:Fredoka,var(--han),Nunito,sans-serif;
+ --sans:var(--display);
+ --paper:var(--display);
+ --diagram-font:var(--display);
+ --math:'Euler Math','STIX Two Math','Cambria Math',math,Libertinus,var(--han);
 }
 .rma-math{font-family:var(--math);font-style:normal;font-weight:400;font-synthesis:none;letter-spacing:normal;word-spacing:normal;font-variant-numeric:lining-nums tabular-nums}
 .rma-math mtext{font:500 .78em var(--sans)}
