@@ -7,7 +7,7 @@
 .dt-lab{position:absolute;top:0;left:5px;right:5px;z-index:2;container:timeline / inline-size;
  color:#233949;letter-spacing:0;line-height:1.35;border-radius:20px;overflow:hidden;
  background:radial-gradient(ellipse at 93% 0%,#eeeeff88,transparent 60%),linear-gradient(135deg,#f7fafc,#fcfcfe 64%,#fbf9fd);border:1px solid #e2e3ec;
- --dt-type:var(--display);font-family:var(--dt-type);font-weight:440;
+ --dt-type:var(--sans);font-family:var(--dt-type);font-weight:440;
  --dt-ease:cubic-bezier(.2,.78,.22,1);--dt-violet:#7347a8;--dt-blue:#246fa0;--dt-teal:#087c74}
 .dt-lab *{box-sizing:border-box}
 .dt-lab button{font:inherit;color:inherit;cursor:pointer;padding:0;border:0;background:transparent;box-shadow:none;letter-spacing:0;transform:none}

@@ -1,5 +1,7 @@
 /* The main site and offline Playground use this same set of local fonts. */
 @font-face{font-family:Fredoka;src:url('fonts/fredoka.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Comic Neue';src:url('fonts/comic-neue.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Comic Neue';src:url('fonts/comic-neue-bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Nunito;src:url('fonts/nunito.woff2') format('woff2');font-weight:200 1000;font-display:swap}
 @font-face{font-family:HanRound;src:url('fonts/han-round.woff2') format('woff2');font-weight:400 720;unicode-range:U+0370-03FF,U+2295,U+3000-9FFF,U+FF00-FFEF;font-display:swap}
 @font-face{font-family:Libertinus;src:url('fonts/libertinus.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -9,11 +11,12 @@
 :root{
  --han:HanRound,'YouYuan','PingFang SC','Microsoft YaHei',sans-serif;
  --display:Fredoka,var(--han),Nunito,sans-serif;
- --sans:var(--display);
- --paper:var(--display);
- --diagram-font:var(--display);
+ --sans:'Comic Neue',var(--han),Nunito,sans-serif;
+ --paper:var(--sans);
+ --diagram-font:var(--sans);
  --math:'Euler Math','STIX Two Math','Cambria Math',math,Libertinus,var(--han);
 }
 .rma-math{font-family:var(--math);font-style:normal;font-weight:400;font-synthesis:none;letter-spacing:normal;word-spacing:normal;font-variant-numeric:lining-nums tabular-nums}
+.rma-math .rma-fence{-webkit-text-stroke:.048em currentColor;paint-order:stroke fill}
 .rma-math mtext{font:500 .78em var(--sans)}
 .rma-network .rma-symbols,.dt-axis .rma-symbols{font-family:var(--math);font-weight:400;letter-spacing:normal;font-synthesis:none}

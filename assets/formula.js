@@ -5,6 +5,7 @@
   const math=body=>`<math class="rma-math">${body}</math>`;
   const upright=x=>`<mi mathvariant="normal">${x}</mi>`;
   const variable=x=>`<mi>${x}</mi>`;
+  const fence=(value,{stretchy=false,spacing=''}={})=>`<mo class="rma-fence" stretchy="${stretchy}" ${spacing}>${value}</mo>`;
   const transpose=x=>`<msup>${x}${upright('T')}</msup>`;
   function accent(x,a){
     // Give capital stems a little clearance below the overbar.
@@ -23,6 +24,7 @@
     if(/^\d/.test(x))return `<mn>${x}</mn>`;
     if(/^[ΔΦΨℐ]$/.test(x)||x.length>1)return upright(x);
     if(/^[a-zA-Zα-ω]$/.test(x))return variable(x);
+    if('()[]{}'.includes(x))return fence(x);
     return `<mo stretchy="false">${x}</mo>`;
   };
   // Only authored formulas enter here. An underscore binds the next label
@@ -48,18 +50,18 @@
 
   function attention(){
     const scale=`<mfrac><mrow><mi>Q</mi>${transpose(variable('K'))}</mrow><msqrt><mi>d</mi></msqrt></mfrac>`;
-    return math(`<mrow><mi>Attn</mi><mo stretchy="false">(</mo><mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi><mo stretchy="false">)</mo></mrow>
-      <mo>=</mo><mi>softmax</mi><mrow><mo>(</mo>${scale}<mo>)</mo></mrow><mspace width=".14em"/><mi>V</mi>`);
+    return math(`<mrow><mi>Attn</mi>${fence('(')}<mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi>${fence(')')}</mrow>
+      <mo>=</mo><mi>softmax</mi><mrow>${fence('(',{stretchy:true})}${scale}${fence(')',{stretchy:true})}</mrow><mspace width=".14em"/><mi>V</mi>`);
   }
 
   // Keep the live numbers as distinct nodes. Dragging a handle changes
   // exactly two operands without rebuilding the expression.
   function score(pose){
-    const term=(id,sub)=>`<mrow class="dt-term">${indexed(variable('R'),sub)}<mo stretchy="false" lspace=".07em">(</mo><mn data-rotation="${id}"></mn><mo stretchy="false">)</mo></mrow>`;
+    const term=(id,sub)=>`<mrow class="dt-term">${indexed(variable('R'),sub)}${fence('(',{spacing:'lspace=".07em"'})}<mn data-rotation="${id}"></mn>${fence(')')}</mrow>`;
     return math(`${transpose(accent('q','~'))}<mspace width=".18em"/>${accent('k','~')}<mo>=</mo>
-      ${transpose(variable('q'))}<mspace width=".13em"/><mo stretchy="false" rspace=".08em">[</mo>
+      ${transpose(variable('q'))}<mspace width=".13em"/>${fence('[',{spacing:'rspace=".08em"'})}
       ${term('s',pose?'i':'s')}<mo>⊕</mo>${term('e',pose?'j':'e')}
-      <mo stretchy="false" lspace=".08em">]</mo><mspace width=".13em"/><mi>k</mi>`);
+      ${fence(']',{spacing:'lspace=".08em"'})}<mspace width=".13em"/><mi>k</mi>`);
   }
   function difference(pose,id){
     const v=pose?indexed(variable('t'),id==='s'?'i':'j'):variable(id);
