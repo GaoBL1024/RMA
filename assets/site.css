@@ -55,7 +55,6 @@ h1>span{display:block;font:590 .405em/1.23 var(--paper);letter-spacing:-.024em;m
 .hero-links{margin-top:33px;gap:13px}
 .hero-links .btn{white-space:nowrap;padding-inline:18px;background:#fff;color:#172328;box-shadow:0 0 0 1px #16252c14,0 2px 5px #14212808}
 .hero-links .hero-icon{width:19px;height:19px;flex:none;display:block;object-fit:contain}
-.hero-links .playground-mark{color:#d65f10}
 @media(hover:hover) and (pointer:fine){.hero-links .btn:hover{background:#fff;box-shadow:0 0 0 1px #16252c24,0 5px 13px #14212812}}
 .btn{display:inline-flex;align-items:center;line-height:1.2;font-size:16px;font-weight:620;letter-spacing:-.014em;gap:9px;padding:0 23px;border-radius:30px;min-height:48px;justify-content:center;transition:box-shadow .22s,background .2s,transform .2s var(--sweep)}
 .primary{background:linear-gradient(#2a383c,#162126);color:white;box-shadow:inset 0 1px 0 #ffffff29,0 2px 3px #1e292c12,0 5px 14px #11252d12}
