@@ -44,16 +44,19 @@ h1>span{display:block;font:590 .405em/1.23 var(--paper);letter-spacing:-.024em;m
 @supports (background-clip:text){
  h1 strong{background:linear-gradient(105deg,#bf4509 1%,#e95e0c 48%,#f78a1b 98%);background-clip:text;color:transparent}
 }
-.dek{font-size:clamp(17px,1.35vw,20px);line-height:1.55;max-width:min(30em,83%);color:var(--copy);margin-top:22px;letter-spacing:-.013em;text-wrap:pretty}
+.dek{font-size:clamp(16px,1.26vw,19px);line-height:1.6;max-width:min(34em,83%);color:var(--copy);margin-top:19px;letter-spacing:-.009em;text-wrap:pretty}
 .dek b{white-space:nowrap;font-weight:700;color:#22383c}
-.byline{margin-top:27px}
+.byline{margin-top:24px}
 .authors{font:670 clamp(18px,1.415vw,22px)/1.24 var(--paper);gap:clamp(14px,1.4vw,22px);flex-wrap:wrap;letter-spacing:-.017em}
 .authors>span{white-space:nowrap}
 :is(.byline,.credits) sup{font-family:var(--sans);font-size:10px;color:var(--accent);font-weight:530;line-height:0}
 .authors sup{margin-left:2px}
 .affiliations{font-size:14px;gap:21px;margin-top:8px;color:var(--light);letter-spacing:-.005em;flex-wrap:wrap}
 .hero-links{margin-top:33px;gap:13px}
-.hero-links .btn{white-space:nowrap;padding-inline:18px}
+.hero-links .btn{white-space:nowrap;padding-inline:18px;background:#fff;color:#172328;box-shadow:0 0 0 1px #16252c14,0 2px 5px #14212808}
+.hero-links .hero-icon{width:19px;height:19px;flex:none;display:block;object-fit:contain}
+.hero-links .playground-mark{color:#d65f10}
+@media(hover:hover) and (pointer:fine){.hero-links .btn:hover{background:#fff;box-shadow:0 0 0 1px #16252c24,0 5px 13px #14212812}}
 .btn{display:inline-flex;align-items:center;line-height:1.2;font-size:16px;font-weight:620;letter-spacing:-.014em;gap:9px;padding:0 23px;border-radius:30px;min-height:48px;justify-content:center;transition:box-shadow .22s,background .2s,transform .2s var(--sweep)}
 .primary{background:linear-gradient(#2a383c,#162126);color:white;box-shadow:inset 0 1px 0 #ffffff29,0 2px 3px #1e292c12,0 5px 14px #11252d12}
 .secondary{background:#ffffffa8;color:#1c3135;box-shadow:var(--glass),inset 0 0 0 1px #1633390e}
@@ -196,7 +199,7 @@ body:has(dialog[open]){overflow:hidden}
  :root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}
 }
 html[lang=zh-CN] .section-head h2{letter-spacing:-.018em;font-weight:570;font-size:clamp(38px,3.75vw,59px);line-height:1.26}
-html[lang=zh-CN] .dek{line-height:1.78;max-width:min(28em,82%)}
+html[lang=zh-CN] .dek{line-height:1.72;max-width:min(33em,82%)}
 html[lang=zh-CN] .section-head p{font-size:clamp(17px,1.32vw,21px);line-height:1.76}
 html[lang=zh-CN] #brain-caption{font-size:clamp(14px,1.12vw,17px)}
 @media(forced-colors:active){h1 strong{color:CanvasText}}
@@ -238,7 +241,7 @@ html[lang=zh-CN] #brain-caption{font-size:clamp(14px,1.12vw,17px)}
  table{font-size:14px}
  .hero{padding-block:47px;min-height:515px}
  .hero-visual{width:50%;right:-2%}
- .authors{max-width:390px;gap:5px 12px}.authors>span{flex-basis:42%}
+ .byline{max-width:85%}.authors{max-width:390px;gap:5px 12px}.authors>span{flex-basis:42%}
  .byline{margin-top:20px}.affiliations{font-size:12px;gap:15px}
  .btn{min-height:44px;font-size:14px;padding:0 14px;gap:7px}
  .hero-links{margin-top:24px}
@@ -260,8 +263,8 @@ html[lang=zh-CN] #brain-caption{font-size:clamp(14px,1.12vw,17px)}
  .hero{display:block;padding-block:43px 12px}
  .hero-copy{width:100%}h1{font-size:clamp(31px,11vw,72px);margin-top:22px}
  h1>span{font-size:clamp(16px,4.95vw,30px);margin-top:3px}
- .dek,html[lang=zh-CN] .dek{max-width:100%;font-size:16px;line-height:1.6;margin-top:17px}
- .authors{max-width:100%;font-size:17px;gap:7px 16px}.authors>span{flex-basis:auto}
+ .dek,html[lang=zh-CN] .dek{max-width:100%;font-size:15.5px;line-height:1.62;margin-top:17px}
+ .byline{max-width:100%}.authors{max-width:100%;font-size:17px;gap:7px 16px}.authors>span{flex-basis:auto}
  .affiliations{font-size:13px}.hero-links{margin-top:23px;gap:10px;flex-wrap:wrap}
  .hero-visual{position:relative;top:0;right:0;width:min(100%,530px);margin:23px auto 20px;transform:none}
  .brain-image{width:100%}#brain-caption{font-size:15px;text-wrap:balance}
@@ -308,7 +311,7 @@ html[lang=zh-CN] #brain-caption{font-size:clamp(14px,1.12vw,17px)}
  .authors{display:grid;grid-template-columns:auto auto;gap:5px 22px}
  .affiliations{gap:4px 11px;font-size:12px}
  .hero-links{gap:8px}.hero-links .btn{font-size:13px;gap:6px;padding-inline:12px}
- .hero-links svg{width:16px}
+ .hero-links .hero-icon{width:16px;height:16px}
  .filters button{padding-inline:9px;font-size:12px}
 }
 @media(max-width:383px){
